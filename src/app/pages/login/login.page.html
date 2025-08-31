@@ -1,0 +1,39 @@
+<ion-content class="ion-padding bg-gray-100 flex items-center justify-center min-h-screen">
+  <ion-row class="flex w-full items-center justify-center">
+    <ion-card class="w-full max-w-md mt-20 p-6 rounded-2xl shadow-xl bg-white">
+    
+      <!-- Header -->
+      <ion-card-header class="text-center mb-4">
+        <h2 class="text-3xl font-extrabold text-gray-800">Welcome Back</h2>
+      </ion-card-header>
+  
+      <!-- Form -->
+      <ion-card-content>
+        <form (ngSubmit)="login()" #f="ngForm" class="space-y-4">
+          
+          <ion-input label-placement="floating" fill="outline" label="Email" name="email" [(ngModel)]="email" type="email" required></ion-input>            
+          <ion-input  label-placement="floating" fill="outline" label="Password" name="password" [(ngModel)]="password" type="password" required></ion-input>
+          
+  
+          <ion-button expand="block" type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">
+            Login
+          </ion-button>
+  
+          <ion-button expand="block" fill="clear" routerLink="/signup" class="text-blue-600 hover:text-blue-800 font-medium">
+            Sign up
+          </ion-button>
+        </form>
+      </ion-card-content>
+  
+      <!-- Footer -->
+      <ion-card-footer class="text-center text-gray-500 text-sm mt-4">
+        <p>
+          Don't have an account? 
+          <a routerLink="/signup" class="text-blue-600 hover:underline">Register here</a>
+        </p>
+      </ion-card-footer>
+  
+    </ion-card>
+  </ion-row>
+  
+</ion-content>

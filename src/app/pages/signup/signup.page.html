@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <ion-row class="flex w-full items-center justify-center">
+    <ion-card class="w-full max-w-md mt-20 p-6 rounded-2xl shadow-xl bg-white">
+      <ion-card-header class="text-center mb-4">
+        <h2 class="text-3xl font-extrabold text-gray-800">Register Now</h2>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="signupForm" (ngSubmit)="register()">
+          <ion-row class="mb-3">
+            <ion-input label-placement="floating" fill="outline" label="Name" formControlName="name"></ion-input>        
+            <ion-text color="danger" *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.invalid">
+              Name is required.
+            </ion-text>
+          </ion-row>
+          <ion-row class="mb-3">
+            <ion-input label-placement="floating" fill="outline" label="Email" formControlName="email" type="email"></ion-input>
+            <ion-text color="danger" *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid">
+              Enter a valid email.
+            </ion-text>
+          </ion-row>
+          
+      
+          
+            
+      
+          <ion-row class="mb-3">          
+            <ion-input label-placement="floating" fill="outline" label="Password" formControlName="password" type="password"></ion-input>        
+            <ion-text color="danger" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid">
+              Password must be at least 6 characters.
+            </ion-text>
+          </ion-row>
+      
+          <ion-row class="mb-3">          
+            <ion-input label-placement="floating" fill="outline" label="Password Confirmation" formControlName="password_confirmation" type="password"></ion-input>        
+            <ion-text color="danger" *ngIf="signupForm.get('password_confirmation')?.touched && signupForm.get('password_confirmation')?.invalid">
+              Please confirm your password.
+            </ion-text>
+          </ion-row>
+      
+          <ion-button expand="block" type="submit" class="text-white">Sign Up</ion-button>
+        </form>
+      </ion-card-content>
+      <ion-card-footer class="text-center text-gray-500 text-sm mt-4">
+        <ion-text>
+          <p>Already have an account? <a routerLink="/login">Login</a></p>
+        </ion-text>
+      </ion-card-footer>
+      
+    </ion-card>
+  </ion-row>
+  
+
+ 
+</ion-content>
